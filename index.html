@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCODE Community prototype</title>
+<meta name="description" content="DCODE Community: a concept prototype that adds a community layer to DS Group's DCODE 2.0 digital marketing guide. TrenDSetter 5.0 submission by team pgp25yashsushiljalan, IMT Ghaziabad.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+/* VOICE: a shipped product from DS Group, calm and exact
+   IDEA: the living playbook. DCODE 2.0 stays the base; members help write DCODE 3.0
+   PICTURE: three editions on a shelf, the Ask panel, and real charts on why 3.0 is needed
+   COLOUR: warm paper, forest green primary, with slate blue, clay and plum as quiet accents (validated for colour-blind separation)
+   TYPE: Newsreader headlines, IBM Plex Sans (and Devanagari) text, Plex Mono for dates and sources */
+:root{color-scheme:light;
+--bg:#F7F5EF;--paper:#FFFFFF;--sand:#EFEADF;--ink:#17221C;--soft:#56625B;--faint:#87918B;--line:#E2DFD6;--line2:#CFCBC0;
+--green:#2F7A50;--blue:#3F6EA8;--clay:#C46A3F;--plum:#8A6BB0;
+--green-t:#E6F0E9;--blue-t:#E5ECF5;--clay-t:#F7E8E0;--plum-t:#EEE9F5;
+--night:#13271D;--night-2:#1B3427;--night-soft:#A9BCB0;--night-line:#2A4636;--mint:#7CC49A;
+--serif:"Newsreader",Georgia,serif;--sans:"IBM Plex Sans","IBM Plex Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+--ease-out:cubic-bezier(0.2,0.8,0.2,1);--ease-in:cubic-bezier(0.4,0,1,1);
+--t-fast:120ms;--t-line:260ms;--t-step:55ms;--t-seal:280ms;--t-scan:560ms;--t-feed:180ms;--t-out:100ms;--t-section:450ms;--t-swap:220ms;--t-grow:700ms}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 32px}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-0.015em;margin:0}
+h3,h4{margin:0}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:0.02em}
+.muted{color:var(--soft)}
+.eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--faint)}
+svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* concept note + nav */
+.concept{background:var(--sand);font-size:12.5px;color:var(--soft);text-align:center;padding:8px 20px;line-height:1.45;margin:0}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:40px;height:64px}
+.brand{font-weight:600;letter-spacing:0.08em;font-size:15px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:22px;height:22px;border-radius:6px;background:var(--green);display:grid;place-items:center}
+.brand i::after{content:"";width:8px;height:8px;border:2px solid #fff;border-radius:2px}
+.brand span{font-weight:400;letter-spacing:0;color:var(--soft)}
+.links{display:flex;gap:26px;font-size:14.5px;margin-right:auto}
+.links a{text-decoration:none;color:var(--soft);transition:color var(--t-fast) var(--ease-out)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:8px;border:1px solid var(--green);background:var(--green);color:#fff;font-weight:500;font-size:14.5px;text-decoration:none;transition:background-color var(--t-fast) var(--ease-out),transform var(--t-fast) var(--ease-out)}
+.btn:hover{background:#286A45}
+.btn:active{transform:scale(0.98)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover{background:var(--paper);border-color:var(--ink)}
+
+/* hero */
+.hero{padding:80px 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,5.4vw,70px);line-height:1.02;max-width:14ch}
+.hero h1 em{font-style:italic;color:var(--green)}
+.lead{font-size:18px;line-height:1.6;color:var(--soft);max-width:52ch;margin:24px 0 32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.shelf{position:relative;height:400px}
+.ed{position:absolute;left:0;right:0;height:260px;border-radius:14px;padding:18px 22px 22px 24px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(23,34,28,.06),0 18px 40px -22px rgba(23,34,28,.35)}
+.ed .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ed b{font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.2;letter-spacing:-0.01em}
+.e3 b{font-size:34px;margin-top:22px}
+.ed small{display:block;font-size:13.5px;margin-top:6px;opacity:.85}
+.ed .mono{opacity:.8}
+.e1{top:0;left:8%;right:8%;background:#DCD3BF;color:#3E3726}
+.e2{top:58px;left:4%;right:4%;background:var(--green);color:#F1F6F2}
+.e3{top:116px;background:var(--paper);color:var(--ink);border:1.5px dashed color-mix(in srgb,var(--green) 45%,var(--line2));box-shadow:0 22px 44px -24px rgba(23,34,28,.35)}
+.e3 .meter{margin-top:14px}
+.e3 .pages{display:flex;gap:4px;margin-top:16px}
+.e3 .pages span{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.e3 .pages span.on{background:var(--green)}
+.chaps{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chaps span{font-size:12px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 9px 2px 8px;display:inline-flex;align-items:center;gap:6px}
+.chaps span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+.meter{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:3px;background:var(--green);transform-origin:left;transform:scaleX(var(--v,0))}
+
+/* ask panel */
+.ask{margin:72px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(23,34,28,.04),0 14px 36px -18px rgba(23,34,28,.16);overflow:hidden}
+.askbar{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 22px;border-bottom:1px solid var(--line)}
+.askbar label{font-family:var(--mono);font-size:12px;color:var(--green);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.askbar label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--green-t)}
+.askbar input{flex:1;min-width:0;border:0;background:transparent;font-size:17px;padding:12px 0;outline:none}
+.askbar:focus-within{box-shadow:inset 0 -2px 0 var(--green)}
+.try{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid var(--line);font-size:13.5px;background:#FCFBF8}
+.try>span{color:var(--faint);margin-right:4px}
+.sug{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 12px 5px 10px;font-size:13.5px;color:var(--soft);transition:border-color var(--t-fast) var(--ease-out),color var(--t-fast) var(--ease-out),background-color var(--t-fast) var(--ease-out)}
+.sug i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.sug:hover{border-color:var(--line2);color:var(--ink)}
+.sug[aria-pressed=true]{border-color:var(--c);color:var(--ink);background:var(--t)}
+.answer{display:grid;grid-template-columns:minmax(0,1fr) 290px;min-height:350px}
+.a-main{padding:28px 32px 26px 22px}
+.a-side{padding:28px 22px;border-left:1px solid var(--line);font-size:13.5px;background:#FCFBF8}
+.a-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.a-head h3{font-family:var(--serif);font-weight:500;font-size:25px;line-height:1.25;letter-spacing:-0.01em;max-width:24ch}
+.a-main[lang=hi] .a-head h3{font-family:var(--sans);font-weight:600;font-size:22px}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:4px 10px 4px 8px;font-size:13px;font-weight:500;white-space:nowrap}
+.badge.ok{color:#245F3E;background:var(--green-t)}
+.badge.draft{color:#6B3F86;background:var(--plum-t)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);padding:11px 0;border-top:1px solid var(--line);font-size:15.5px}
+.steps li::before{content:counter(s);font-family:var(--mono);font-size:11.5px;color:var(--green);background:var(--green-t);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;margin-top:3px}
+.a-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--faint)}
+.lang{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 12px;font-size:13.5px;color:var(--soft);display:inline-flex;align-items:center;gap:6px;transition:border-color var(--t-fast) var(--ease-out),color var(--t-fast) var(--ease-out)}
+.lang:hover{border-color:var(--ink);color:var(--ink)}
+.a-side dl{margin:0 0 22px;display:grid;gap:12px}
+.a-side dt,.a-side .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--faint)}
+.a-side dd{margin:2px 0 0;color:var(--ink)}
+.src{list-style:none;margin:6px 0 0;padding:0}
+.src li{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);color:var(--soft)}
+.src svg{margin-top:3px;color:var(--faint)}
+.scan{grid-column:1/-1;padding:28px 22px;color:var(--soft);font-size:14.5px}
+.scan .bar{height:3px;background:var(--line);margin-top:14px;max-width:320px;overflow:hidden;border-radius:2px}
+.scan .bar i{display:block;height:100%;background:var(--green);transform-origin:left;animation:grow var(--t-scan) var(--ease-out) both}
+.note{font-size:13px;color:var(--faint);margin:14px 0 0}
+
+/* sections */
+section{padding:112px 0 0}
+.band{background:var(--sand);margin-top:112px;padding:96px 0 104px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.sec-head h2{font-size:clamp(32px,3.6vw,44px);line-height:1.1}
+.sec-head p{margin:10px 0 0;color:var(--soft);max-width:56ch}
+
+/* tables */
+.grid-table{width:100%;border-collapse:collapse;font-size:15px}
+.grid-table th,.grid-table td{text-align:left;vertical-align:top;padding:20px 24px 20px 0;border-top:1px solid var(--line)}
+.grid-table thead th{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--faint);padding-top:0;padding-bottom:12px;border-top:0}
+.grid-table tbody th{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.3;width:26%;letter-spacing:-0.005em}
+.grid-table td{color:var(--soft)}
+.addon thead th:last-child{color:var(--green)}
+.grid-table.addon tbody th{width:14%}
+.grid-table.addon td:last-child{color:var(--ink)}
+.addon td:last-child{position:relative;padding-left:18px}
+.addon td:last-child::after{content:"";position:absolute;left:0;top:28px;width:7px;height:7px;border-radius:50%;background:var(--green)}
+
+/* why 3.0: stat tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{background:var(--paper);border-radius:14px;padding:22px 22px 18px;display:flex;flex-direction:column;border:1px solid var(--line)}
+.tile .eyebrow{display:flex;align-items:center;gap:8px}
+.tile .eyebrow i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+.big{font-family:var(--serif);font-size:52px;line-height:1;letter-spacing:-0.02em;margin:18px 0 8px;font-variant-numeric:tabular-nums}
+.big small{font-size:22px;color:var(--soft)}
+.tile p{margin:0 0 18px;font-size:14px;color:var(--soft);line-height:1.5}
+.viz{margin-top:auto}
+.tile .meter{height:8px;background:var(--sand)}
+.tile .meter i{background:var(--c)}
+.scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:6px}
+.bars2{display:grid;gap:8px}
+.bars2 div{display:grid;grid-template-columns:76px minmax(0,1fr) 34px;align-items:center;gap:8px;font-size:12px;color:var(--soft)}
+.bars2 span.b{height:10px;border-radius:0 4px 4px 0;background:var(--c);transform-origin:left;transform:scaleX(var(--v))}
+.bars2 span.b.light{background:color-mix(in srgb,var(--c) 45%,#fff)}
+.bars2 b{font-weight:500;color:var(--ink);font-family:var(--mono);font-size:12px}
+.tl{position:relative;height:84px;margin-top:4px}
+.tl::before{content:"";position:absolute;left:4px;right:4px;top:41px;height:2px;background:var(--line2)}
+.tl .done{position:absolute;left:4px;top:41px;height:2px;width:calc(var(--v)*100% - 8px);background:var(--c);transform-origin:left}
+.tl span{position:absolute;top:32px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:11px;line-height:1.3;color:var(--soft);text-align:center;width:84px}
+.tl span::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--c);margin:3px 0 6px}
+.tl span.now::before{background:var(--c);margin:6px 0 3px}
+.tl span.now{top:-1px;flex-direction:column-reverse}
+.tl span:first-of-type{transform:none;align-items:flex-start;text-align:left}
+.tl span:last-of-type{transform:translateX(-100%);align-items:flex-end;text-align:right}
+.srcline{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:14px;padding-top:10px;border-top:1px solid var(--line);line-height:1.5}
+
+
+/* ad maths tool */
+.tool{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.inputs{padding:26px 28px;border-right:1px solid var(--line);background:#FCFBF8;display:grid;gap:18px;align-content:start}
+.field label{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:6px}
+.field label output{font-family:var(--mono);font-size:13px;color:var(--ink);font-weight:500}
+.field small{display:block;font-size:12px;color:var(--faint);margin-top:2px}
+.field input[type=range]{width:100%;accent-color:var(--green);height:20px;margin:0}
+.results{padding:26px 28px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.kpi{border-radius:12px;padding:14px 16px;background:var(--bg)}
+.kpi span{display:block;font-size:12.5px;color:var(--soft)}
+.kpi b{display:block;white-space:nowrap;font-family:var(--serif);font-weight:500;font-size:clamp(26px,2.6vw,34px);line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi.main{background:var(--green-t)}
+.kpi.main.neg{background:var(--clay-t)}
+.wf{display:grid;gap:8px}
+.wf .r{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;align-items:center;gap:12px;font-size:13.5px;color:var(--soft)}
+.wf .r b{font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--ink);text-align:right}
+.wf .tr{position:relative;height:18px;border-radius:3px;background:var(--bg);overflow:hidden}
+.wf .tr i{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:left;transform:translateX(calc(var(--l)*100%)) scaleX(var(--w));transition:transform 260ms var(--ease-out);border-radius:0 3px 3px 0}
+.wf .tot i{background:color-mix(in srgb,var(--green) 40%,#fff)}
+.wf .ded i{background:var(--line2)}
+.wf .left i{background:var(--green)}
+.wf .left.neg i{background:var(--clay)}
+.tipbox{margin-top:20px;padding:14px 16px;border-radius:10px;background:var(--blue-t);font-size:14px;color:var(--ink);display:flex;gap:10px}
+.tipbox svg{color:var(--blue);margin-top:3px}
+@media(max-width:980px){.tool{grid-template-columns:minmax(0,1fr)}.inputs{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:720px){.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpi.main{grid-column:1/-1}.wf .r{grid-template-columns:96px minmax(0,1fr) 78px;gap:8px;font-size:12.5px}.inputs,.results{padding:20px 16px}}
+
+/* 3.0 chapter tracker */
+.track{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px 28px 16px}
+.row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 130px 120px;gap:24px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row h4{font-size:16px;font-weight:600;line-height:1.35}
+.row h4 small{display:block;font-weight:400;font-size:13.5px;color:var(--soft);margin-top:3px}
+.hbar{display:grid;grid-template-columns:minmax(0,1fr) 36px;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--ink)}
+.hbar span{height:12px;border-radius:0 4px 4px 0;background:var(--green);transform-origin:left;transform:scaleX(var(--v))}
+.hbar span.rev{background:linear-gradient(90deg,var(--green) 0 var(--r),color-mix(in srgb,var(--green) 35%,#fff) var(--r) 100%)}
+.status{font-size:12.5px;display:inline-flex;align-items:center;gap:7px;color:var(--soft)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.contrib{justify-self:end;height:34px;padding:0 14px;font-size:13.5px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:12.5px;color:var(--soft);padding:14px 0 0;border-top:1px solid var(--line)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px;height:8px;border-radius:2px;background:var(--green)}
+.legend i.l{background:color-mix(in srgb,var(--green) 35%,#fff)}
+
+/* community */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:56px;align-items:start}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{border:0;background:none;padding:12px 0;font-size:14.5px;color:var(--soft);box-shadow:inset 0 -2px 0 transparent;white-space:nowrap;transition:color var(--t-fast) var(--ease-out),box-shadow var(--t-fast) var(--ease-out)}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--green)}
+.feed{transition:opacity var(--t-out) var(--ease-in)}
+.feed.out{opacity:0}
+.post{padding:24px 0;border-bottom:1px solid var(--line)}
+.who{display:flex;align-items:center;gap:12px;font-size:14px;margin-bottom:12px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--t);color:var(--c);display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.who b{font-weight:600;display:block;line-height:1.3}
+.who small{color:var(--soft);font-size:13px}
+.kind{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--soft);background:var(--t);border-radius:999px;padding:3px 10px 3px 8px}
+.kind i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.post h3{font-size:19px;font-weight:600;line-height:1.35;letter-spacing:-0.005em;margin-bottom:6px}
+.post p{margin:0 0 16px;color:var(--soft);font-size:15px}
+.acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px}
+.act{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--soft);transition:border-color var(--t-fast) var(--ease-out),color var(--t-fast) var(--ease-out),transform var(--t-fast) var(--ease-out)}
+.act:hover{border-color:var(--line2);color:var(--ink)}
+.act:active{transform:scale(0.97)}
+.act[aria-pressed=true]{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,var(--line));background:var(--green-t)}
+.act[disabled]{cursor:default}
+.act .n{display:inline-block;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:12.5px}
+.tag{color:var(--faint)}
+.tag.ok{color:var(--green);display:inline-flex;align-items:center;gap:5px}
+.side>*+*{margin-top:28px}
+.side h3{margin-bottom:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+.me{display:flex;align-items:center;gap:12px}
+.me .av{--c:var(--blue);--t:var(--blue-t);width:42px;height:42px;font-size:13px}
+.me b{display:block;font-weight:600;line-height:1.3}
+.me small{color:var(--soft);font-size:13px}
+.spark{display:flex;align-items:flex-end;gap:6px;height:64px;margin:18px 0 6px}
+.spark span{flex:1;background:var(--blue);border-radius:3px 3px 0 0;height:calc(var(--h)*1%);transform-origin:bottom;position:relative}
+.spark span.cur{background:var(--green)}
+.spark span:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translate(-50%,-6px);background:var(--ink);color:#fff;font-size:11.5px;padding:3px 7px;border-radius:4px;white-space:nowrap;font-family:var(--mono)}
+.sparkx{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--faint)}
+.me-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);text-align:center}
+.me-stats b{display:block;font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.1}
+.me-stats span{font-size:12px;color:var(--soft)}
+.brief{background:var(--clay-t);border-color:transparent}
+.brief .row2{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.brief .row2 b{color:#9A4A26;font-weight:600}
+.brief h4{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.25;margin:12px 0 8px;letter-spacing:-0.01em}
+.brief p{font-size:14px;color:var(--soft);margin:0 0 16px}
+.brief .meter{background:rgba(196,106,63,.18);margin-bottom:6px}
+.brief .meter i{background:var(--clay)}
+.brief .btn{width:100%;justify-content:center;margin-top:16px;background:var(--ink);border-color:var(--ink)}
+.ev{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14px;align-items:start}
+.ev:first-of-type{border-top:0;padding-top:0}
+.date{background:var(--t);color:var(--c);border-radius:8px;text-align:center;padding:6px 0;font-family:var(--mono);font-size:11px;line-height:1.2}
+.date b{display:block;font-family:var(--serif);font-weight:500;font-size:20px;color:var(--ink)}
+.ev small{display:block;color:var(--soft);font-size:13px}
+
+/* the loop */
+.night{background:var(--night);color:#EEF3EF;margin-top:112px;padding:104px 0 112px}
+.night .sec-head p{color:var(--night-soft)}
+.loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;margin-top:16px}
+.loop::before{content:"";position:absolute;left:0;right:0;top:19px;height:1px;background:var(--night-line)}
+.node{position:relative;border:0;background:none;color:var(--night-soft);text-align:left;padding:0 12px 0 0;font-size:16px}
+.node .dot{display:block;width:39px;height:39px;border-radius:50%;border:1px solid var(--night-line);background:var(--night);margin-bottom:14px;position:relative;transition:border-color var(--t-swap) var(--ease-out)}
+.node .dot::after{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--night-line);transition:background-color var(--t-swap) var(--ease-out),transform var(--t-swap) var(--ease-out)}
+.node:hover{color:#EEF3EF}
+.node[aria-selected=true]{color:#fff}
+.node[aria-selected=true] .dot{border-color:var(--mint)}
+.node[aria-selected=true] .dot::after{background:var(--mint);transform:scale(1.15)}
+.node b{font-weight:500}
+.loop-panel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:64px;margin-top:56px;padding:40px;border-radius:16px;background:var(--night-2);min-height:210px}
+.loop-panel p{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.3;margin:0;letter-spacing:-0.01em}
+.loop-panel ul{list-style:none;margin:0;padding:0;font-size:14.5px;color:var(--night-soft)}
+.loop-panel li{padding:10px 0;border-top:1px solid var(--night-line);display:flex;gap:10px;align-items:center}
+.loop-panel li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);flex:none}
+.loop-panel li:first-child{border-top:0;padding-top:4px}
+.loop-panel.swap>*{animation:rise var(--t-swap) var(--ease-out) both}
+.loop-panel.swap>*+*{animation-delay:var(--t-step)}
+.back{margin-top:24px;font-size:13.5px;color:var(--night-soft);display:flex;align-items:center;gap:8px}
+
+/* who + plans */
+.who-table tbody th{display:table-cell}
+.who-table tbody th i{display:block;width:28px;height:4px;border-radius:2px;background:var(--c);margin-bottom:12px}
+.plans th,.plans td{padding:14px 16px;border-top:1px solid var(--line)}
+.plans{font-size:14.5px}
+.plans thead th{vertical-align:bottom;padding:16px 16px 18px;border-top:0;text-transform:none;letter-spacing:0;font-family:var(--sans);color:var(--ink);font-size:15px;font-weight:600}
+.plans thead th small{display:block;font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:-0.01em;margin-top:4px}
+.plans thead th small em{font-style:normal;font-family:var(--sans);font-size:13px;color:var(--soft)}
+.plans thead th+th{text-align:center}
+.plans td{text-align:center;color:var(--ink)}
+.plans tbody th{font:400 14.5px/1.5 var(--sans);color:var(--ink);width:40%}
+.plans .pro{background:var(--green-t)}
+.plans thead .pro{border-radius:14px 14px 0 0}
+.plans tfoot .pro{border-radius:0 0 14px 14px}
+.plans .no{color:var(--line2)}
+.plans .yes{color:var(--green)}
+.plans tfoot td{border-top:1px solid var(--line);padding:18px 16px}
+.plans tfoot .btn{width:100%;justify-content:center}
+.fine{font-size:13.5px;color:var(--faint);margin:18px 0 0}
+
+footer{margin-top:112px;background:var(--sand);padding:36px 0 48px;font-size:13.5px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:var(--ink);font-weight:600;letter-spacing:0.06em}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out);z-index:10}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes stamp{0%{opacity:0;transform:scale(0.9)}60%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes tick{from{opacity:0;transform:translateY(55%)}to{opacity:1;transform:none}}
+.ln{animation:rise var(--t-line) var(--ease-out) both;animation-delay:calc(var(--i,0)*var(--t-step))}
+.stamp{animation:stamp var(--t-seal) var(--ease-out) both;animation-delay:calc(var(--i,0)*var(--t-step))}
+.post.enter{animation:rise var(--t-feed) var(--ease-out) both;animation-delay:calc(var(--i,0)*40ms)}
+.n.tick{animation:tick 160ms var(--ease-out) both}
+.js .reveal{opacity:0;transform:translateY(14px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity var(--t-section) var(--ease-out),transform var(--t-section) var(--ease-out)}
+.js .reveal .g{transform:scaleX(0)}
+.js .reveal .spark span{transform:scaleY(0)}
+.js .reveal.in .g{transform:scaleX(var(--v));transition:transform var(--t-grow) var(--ease-out) calc(120ms + var(--k,0)*70ms)}
+.js .reveal.in .spark span{transform:none;transition:transform var(--t-grow) var(--ease-out) calc(120ms + var(--k,0)*50ms)}
+.js .reveal .tl .done{transform:scaleX(0)}
+.js .reveal.in .tl .done{transform:none;transition:transform 900ms var(--ease-out) 200ms}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;transition-delay:0ms!important;scroll-behavior:auto!important}}
+
+@media(max-width:1040px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 24px}.contrib{justify-self:start}}
+@media(max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr)}.shelf{height:380px;max-width:480px}.cols{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.side>*+*{margin-top:0}.answer{grid-template-columns:minmax(0,1fr)}.a-side{border-left:0;border-top:1px solid var(--line)}.loop-panel{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:720px){.wrap{padding:0 20px}.links{display:none}.top .wrap{justify-content:space-between}.hero{padding-top:52px}section{padding-top:80px}.band,.night{margin-top:80px;padding:72px 0}.side{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:minmax(0,1fr)}
+.shelf{height:auto;display:grid}.ed{position:relative;left:auto!important;right:auto!important;top:auto!important;height:auto}.e1,.e2{padding:14px 18px 30px;margin:0 6%}.e2{margin:-22px 3% 0}.e3{margin-top:-22px}.ed .x{display:none}
+.track{padding:4px 18px 14px}.row{grid-template-columns:minmax(0,1fr)}
+.loop{grid-template-columns:minmax(0,1fr);gap:4px}.loop::before{left:19px;right:auto;top:0;bottom:0;width:1px;height:auto}.node{display:flex;align-items:center;gap:14px}.node .dot{margin:0}.loop-panel{padding:24px}
+.askbar{flex-wrap:wrap;padding:12px 14px}.askbar label{width:100%}.askbar input{font-size:16px}.a-main{padding:22px 16px 22px}.a-side{padding:22px 16px}.try{padding:12px 14px}
+.who-table thead{display:none}.who-table tr{display:block;border-top:1px solid var(--line);padding:16px 0}.grid-table.who-table th,.grid-table.who-table td{display:block;border:0;padding:4px 0;width:auto}
+.addon td:last-child{padding-left:0}.addon td:last-child::after{display:none}.addon td::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-top:6px}.addon td:last-child::after{top:34px}
+.plans-wrap{overflow-x:auto;margin:0 -20px;padding:0 20px}.plans{min-width:600px}}
+</style>
+</head>
+<body>
+<p class="concept">Concept prototype for DS Group TrenDSetter 5.0, by team pgp25yashsushiljalan (IMT Ghaziabad). Not an official DS Group website. Member names, posts and community numbers are illustrative.</p>
+
+<nav class="top" aria-label="Main">
+<div class="wrap">
+<a class="brand" href="#top"><i aria-hidden="true"></i>DCODE <span>Community</span></a>
+<div class="links"><a href="#ask">Ask DCODE</a><a href="#why">Why 3.0</a><a href="#maths">Ad maths</a><a href="#draft">Chapters</a><a href="#community">Community</a><a href="#plans">Plans</a></div>
+<button class="btn" data-toast="Sign-up opens at launch. This is a concept prototype.">Join free</button>
+</div>
+</nav>
+
+<header class="hero" id="top">
+<div class="wrap">
+<div class="hero-grid">
+<div>
+<h1>The marketing playbook India <em>writes together.</em></h1>
+<p class="lead">DCODE Community is built on DCODE 2.0, the free digital marketing guide from DS Group, WPP Media and MICA. Ask the guide a question and get an answer that cites its chapter. Then help write DCODE 3.0: the best member work is reviewed by MICA and WPP Media and published with the author named.</p>
+<div class="cta">
+<button class="btn" data-toast="Sign-up opens at launch. This is a concept prototype.">Join free</button>
+<a class="btn ghost" href="#draft">See the 3.0 chapters</a>
+</div>
+</div>
+<div class="shelf" aria-label="DCODE editions">
+<div class="ed e1"><div class="hd"><b>DCODE</b><span class="mono">Aug 2025<span class="x">, with WPP Media</span></span></div></div>
+<div class="ed e2"><div class="hd"><b>DCODE 2.0</b><span class="mono">Sep 2026<span class="x">, now with MICA</span></span></div></div>
+<div class="ed e3"><div class="hd"><span class="mono" style="color:var(--green)">Being written now</span><span class="mono muted">6 new chapters</span></div><b>DCODE 3.0</b><small class="muted">Six new chapters, drafted with members</small>
+<div class="pages" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+<small class="mono muted" style="margin-top:10px">305 member notes so far</small>
+<div class="chaps"><span style="--c:var(--green)">Commerce media</span><span style="--c:var(--plum)">Privacy and AI rules</span><span style="--c:var(--plum)">AI shoppers</span><span style="--c:var(--blue)">Bharat</span><span style="--c:var(--blue)">Measurement</span><span style="--c:var(--blue)">New formats</span></div></div>
+</div>
+</div>
+
+<div class="ask" id="ask" role="region" aria-label="Ask DCODE demo">
+<form class="askbar" id="askform">
+<label for="q">Ask DCODE</label>
+<input id="q" autocomplete="off" value="How should we plan quick-commerce ads for a snack brand?">
+<button class="btn" type="submit">Ask <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</form>
+<div class="try" id="sugs"><span>Try</span></div>
+<div class="answer" id="ans" aria-live="polite"></div>
+</div>
+<p class="note">Demo answers are pre-written for this prototype. Rule summaries are not legal advice.</p>
+</div>
+</header>
+
+<section id="addon" aria-label="What the community adds">
+<div class="wrap reveal">
+<div class="sec-head"><div><h2>An add-on to DCODE 2.0, not a replacement</h2><p>The guide stays a free download. The community is the layer that keeps it current between editions.</p></div></div>
+<table class="grid-table addon who-table">
+<thead><tr><th scope="col"></th><th scope="col">DCODE 2.0 today</th><th scope="col">With DCODE Community</th></tr></thead>
+<tbody>
+<tr><th scope="row">Read</th><td data-l="DCODE 2.0 today">A downloadable guide in six chapters, from Paid Media to AI-Powered Marketing</td><td data-l="With DCODE Community">The same chapters, plus Ask DCODE answers that cite them, in English or Hindi</td></tr>
+<tr><th scope="row">Update</th><td data-l="DCODE 2.0 today">New editions released from time to time</td><td data-l="With DCODE Community">Member field notes and case studies, reviewed between editions</td></tr>
+<tr><th scope="row">Practise</th><td data-l="DCODE 2.0 today">Templates and frameworks to apply alone</td><td data-l="With DCODE Community">Live briefs from DS Group brands, solved in teams</td></tr>
+<tr><th scope="row">Connect</th><td data-l="DCODE 2.0 today">One-way, from the guide to the reader</td><td data-l="With DCODE Community">Circles, sessions, mentors and a public profile of your work</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="band" id="why" aria-label="Why DCODE 3.0">
+<div class="wrap reveal">
+<div class="sec-head"><div><h2>What changed since DCODE 2.0</h2><p>Four shifts from India's 2026 industry research that the next edition has to cover. These figures are from published reports.</p></div></div>
+<div class="tiles">
+<article class="tile" style="--c:var(--green)">
+<div class="eyebrow"><i></i>AI shoppers</div>
+<div class="big"><span data-count="92">92</span><small>%</small></div>
+<p>of shoppers in India's top 8 metros have already used AI while shopping.</p>
+<div class="viz"><div class="meter" role="img" aria-label="92 percent"><i class="g" style="--v:.92"></i></div><div class="scale"><span>0</span><span>100%</span></div>
+<div class="srcline">NIQ, Agentic Commerce India 2026 (Aug 2026)</div></div>
+</article>
+<article class="tile" style="--c:var(--blue)">
+<div class="eyebrow"><i></i>Bharat</div>
+<div class="big"><span data-count="57">57</span><small>%</small></div>
+<p>of India's 958 million active internet users are in rural areas.</p>
+<div class="viz"><div class="meter" role="img" aria-label="57 percent rural"><i class="g" style="--v:.57"></i></div><div class="scale"><span>Rural 57%</span><span>Urban 43%</span></div>
+<div class="srcline">IAMAI and Kantar, Internet in India 2025</div></div>
+</article>
+<article class="tile" style="--c:var(--clay)">
+<div class="eyebrow"><i></i>Connected TV</div>
+<div class="big"><span data-count="50">50</span><small>M</small></div>
+<p>CTV users expected in 2026, up from 40 million.</p>
+<div class="viz"><div class="bars2" role="img" aria-label="40 million now, 50 million projected in 2026">
+<div>2025<span class="b g light" style="--v:.8;--k:0"></span><b>40M</b></div>
+<div>2026 proj.<span class="b g" style="--v:1;--k:1"></span><b>50M</b></div></div>
+<div class="srcline">Ipsos, State of Digital Marketing in India 2025-26</div></div>
+</article>
+<article class="tile" style="--c:var(--plum)">
+<div class="eyebrow"><i></i>New rules</div>
+<div class="big">May <small>2027</small></div>
+<p>Full DPDP compliance is due. ASCI's labels for AI-made ads apply from late Dec 2026.</p>
+<div class="viz"><div class="tl" role="img" aria-label="Timeline: DPDP Rules notified Nov 2025, ASCI AI labels late Dec 2026, DPDP full compliance May 2027" style="--v:.72">
+<div class="done"></div>
+<span style="left:4px">Nov 2025<br>Rules out</span><span class="now" style="left:72%">Dec 2026<br>AI labels</span><span style="left:calc(100% - 4px)">May 2027<br>Full DPDP</span></div>
+<div class="srcline">MeitY via PIB (Nov 2025); ASCI (Sep 2026)</div></div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="maths" aria-label="Quick-commerce ad maths">
+<div class="wrap reveal">
+<div class="sec-head"><div><h2>What do quick-commerce ads really return?</h2><p>Founders say dashboards can show a healthy ROAS while margins stay flat. Move the sliders to see what is left after discounts, commission, product cost and ads.</p></div></div>
+<div class="tool">
+<form class="inputs" id="calc" aria-label="Your numbers">
+<div class="field"><label for="f-spend">Ad spend this month <output id="o-spend"></output></label><input type="range" id="f-spend" min="25000" max="500000" step="5000" value="100000"></div>
+<div class="field"><label for="f-roas">ROAS the dashboard shows <output id="o-roas"></output></label><input type="range" id="f-roas" min="1" max="10" step="0.5" value="6"><small>Some dashboards count sales at MRP, before discounts</small></div>
+<div class="field"><label for="f-disc">Average discount off MRP <output id="o-disc"></output></label><input type="range" id="f-disc" min="0" max="50" step="1" value="20"></div>
+<div class="field"><label for="f-comm">Platform commission <output id="o-comm"></output></label><input type="range" id="f-comm" min="5" max="35" step="1" value="20"><small>Brands report 15 to 25% of selling price</small></div>
+<div class="field"><label for="f-cogs">Product cost, as % of MRP <output id="o-cogs"></output></label><input type="range" id="f-cogs" min="10" max="70" step="1" value="35"></div>
+</form>
+<div class="results" aria-live="polite">
+<div class="kpis">
+<div class="kpi"><span>Dashboard ROAS</span><b id="k-dash"></b></div>
+<div class="kpi"><span>ROAS on real price</span><b id="k-real"></b></div>
+<div class="kpi main" id="k-mainbox"><span id="k-label">Left after everything</span><b id="k-left"></b></div>
+</div>
+<div class="wf" id="wf" role="img" aria-label="Breakdown of sales at MRP into discounts, commission, product cost, ad spend and what is left"></div>
+<div class="tipbox"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span>Even the real ROAS counts orders that would have come anyway. To find the true lift, pause ads in a few dark-store clusters for two weeks and compare orders with similar clusters.</span></div>
+</div>
+</div>
+<p class="fine">Defaults are editable assumptions, not platform data. Commission range as reported by brands to StartupTalky (2026).</p>
+</div>
+</section>
+
+<section id="draft" aria-label="DCODE 3.0 chapters">
+<div class="wrap reveal">
+<div class="sec-head"><div><h2>DCODE 3.0, written in the open</h2><p>Six proposed new chapters. Members send field notes, experts review them, and the reviewed work becomes the chapter.</p></div></div>
+<div class="track" id="track"></div>
+<p class="fine">Note counts are illustrative.</p>
+</div>
+</section>
+
+<section id="community" aria-label="Community">
+<div class="wrap reveal">
+<div class="sec-head"><div><h2>Inside the community</h2><p>Case studies, field notes from working marketers, live briefs from DS Group brands and weekly sessions.</p></div></div>
+<div class="cols">
+<div>
+<div class="tabs" id="filters" role="tablist" aria-label="Filter the feed"></div>
+<div class="feed" id="posts"></div>
+</div>
+<aside class="side" aria-label="Your week">
+<div class="card">
+<div class="me"><div class="av" aria-hidden="true">AR</div><div><b>Ananya R.</b><small>PGDM student, Delhi NCR chapter</small></div></div>
+<div class="spark" role="img" aria-label="Contributions per week over 8 weeks: 1, 2, 1, 3, 2, 4, 3, 5">
+<span style="--h:20;--k:0" data-t="1 note"></span><span style="--h:40;--k:1" data-t="2 notes"></span><span style="--h:20;--k:2" data-t="1 note"></span><span style="--h:60;--k:3" data-t="3 notes"></span><span style="--h:40;--k:4" data-t="2 notes"></span><span style="--h:80;--k:5" data-t="4 notes"></span><span style="--h:60;--k:6" data-t="3 notes"></span><span class="cur" style="--h:100;--k:7" data-t="5 notes"></span></div>
+<div class="sparkx"><span>8 weeks ago</span><span>This week</span></div>
+<div class="me-stats"><div><b>2</b><span>Pages co-written</span></div><div><b>3</b><span>Briefs solved</span></div><div><b>21</b><span>Field notes</span></div></div>
+</div>
+<div class="card brief">
+<div class="row2"><span>Open brief, DS Group</span><b>9 days left</b></div>
+<h4>Pulse: win the 10-minute shelf in Tier-2 cities</h4>
+<p>Real data pack included. The top five teams get a pre-placement interview and a byline in DCODE 3.0.</p>
+<div class="meter" role="img" aria-label="21 of 30 days gone"><i style="--v:.7"></i></div>
+<div class="row2"><span>412 teams entered</span><span>Day 21 of 30</span></div>
+<button class="btn" data-toast="Brief submissions open at launch.">Solve this brief</button>
+</div>
+<div class="card">
+<h3 class="eyebrow">Live sessions</h3>
+<div class="ev"><div class="date" style="--c:var(--clay);--t:var(--clay-t)">DEC<b>12</b></div><div>Retail media on quick-commerce apps<small>WPP Media, online, 7 pm</small></div></div>
+<div class="ev"><div class="date" style="--c:var(--plum);--t:var(--plum-t)">DEC<b>15</b></div><div>DPDP-ready lead forms: a consent clinic<small>MICA faculty, online</small></div></div>
+<div class="ev"><div class="date" style="--c:var(--blue);--t:var(--blue-t)">DEC<b>17</b></div><div>Regional creators meetup<small>In person, Noida</small></div></div>
+</div>
+</aside>
+</div>
+</div>
+</section>
+
+<section class="night" id="loop" aria-label="How it works">
+<div class="wrap reveal">
+<div class="sec-head"><div><h2>One loop turns reading into proof</h2><p>Each stage feeds the next, so the guide improves between editions instead of waiting for them.</p></div></div>
+<div class="loop" id="nodes" role="tablist" aria-label="Stages of the loop"></div>
+<div class="loop-panel" id="panel" role="tabpanel" aria-live="polite"></div>
+<div class="back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Published work becomes reading for the next member.</div>
+</div>
+</section>
+
+<section id="who" aria-label="Who it is for">
+<div class="wrap reveal">
+<div class="sec-head"><div><h2>Everyone gives something back</h2><p>Four groups come for different reasons. Each one adds to the playbook.</p></div></div>
+<table class="grid-table who-table">
+<thead><tr><th scope="col">Who</th><th scope="col">Comes for</th><th scope="col">Gives back</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="--c:var(--green)"><i></i>Students</th><td>Live briefs, pre-placement interviews and a public record of their work</td><td>Fresh solutions to real brand problems</td></tr>
+<tr><th scope="row" style="--c:var(--blue)"><i></i>Working marketers</th><td>Verified templates, a five-minute weekly brief and city meetups</td><td>Field notes from campaigns they ran</td></tr>
+<tr><th scope="row" style="--c:var(--plum)"><i></i>Faculty and researchers</th><td>Current Indian cases for class and a stage for their research</td><td>Expert review as DCODE Fellows</td></tr>
+<tr><th scope="row" style="--c:var(--clay)"><i></i>Brands and business owners</th><td>Ideas for live problems and verified talent to hire</td><td>Briefs, data and sponsorship</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="plans" aria-label="Plans">
+<div class="wrap reveal">
+<div class="sec-head"><div><h2>Free to learn. Paid for depth.</h2><p>The guide and the community stay free. Pro members and brands fund the expert review team.</p></div></div>
+<div class="plans-wrap">
+<table class="grid-table plans">
+<thead><tr><th scope="col"><span class="muted" style="font-weight:400">Compare plans</span></th><th scope="col">Community<small>Free</small></th><th scope="col" class="pro">Pro<small>₹2,499 <em>a year</em></small></th><th scope="col">Brands<small>Custom</small></th></tr></thead>
+<tbody id="planrows"></tbody>
+<tfoot><tr><td></td><td><button class="btn ghost" data-toast="Sign-up opens at launch.">Join free</button></td><td class="pro"><button class="btn" data-toast="Pro opens after launch.">Get Pro</button></td><td><button class="btn ghost" data-toast="Our brand team will reach out after launch.">Talk to us</button></td></tr></tfoot>
+</table>
+</div>
+<p class="fine">Prices are team estimates for the proposal.</p>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<div><b>DCODE</b> Community. Created and curated by DS Group, verified with WPP Media and MICA.</div>
+<div>Concept prototype for TrenDSetter 5.0. Illustrative content.</div>
+</div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const I={
+check:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+draft:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+up:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+save:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg>',
+doc:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg>',
+dash:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg>',
+lang:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 4-3 7-6 8"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg>'
+};
+const C={ink:["var(--faint)","#EEEDE8"],green:["var(--green)","var(--green-t)"],blue:["var(--blue)","var(--blue-t)"],clay:["var(--clay)","var(--clay-t)"],plum:["var(--plum)","var(--plum-t)"]};
+const QA=[
+{chip:"Quick-commerce ads",col:"clay",ok:false,pages:186,
+q:"How should we plan quick-commerce ads for a snack brand?",
+t:"Quick-commerce ads: a first-month plan",
+s:["Start with sponsored search and category listings for your hero SKUs, paid per click.","Bid on the words shoppers type at the moment of need, like party snacks or chips, city by city.","Before comparing platforms, check whether each dashboard counts ROAS on MRP or on the discounted price.","Book festive banners early: rates for premium formats rise sharply before festivals."],
+th:"क्विक-कॉमर्स विज्ञापन: पहले महीने की योजना",
+sh:["अपने मुख्य SKU के लिए स्पॉन्सर्ड सर्च और कैटेगरी लिस्टिंग से शुरुआत करें, जिनका भुगतान प्रति क्लिक होता है।","ज़रूरत के समय खरीदार जो शब्द खोजते हैं, जैसे पार्टी स्नैक्स या चिप्स, उन पर हर शहर के हिसाब से बोली लगाएं।","प्लेटफ़ॉर्म की तुलना से पहले देखें कि हर डैशबोर्ड ROAS को MRP पर गिनता है या छूट के बाद की कीमत पर।","त्योहारों के बैनर पहले से बुक करें: त्योहारों से पहले प्रीमियम फ़ॉर्मैट की दरें तेज़ी से बढ़ती हैं।"],
+m:[["Chapter","New in 3.0: Commerce Media"],["Status","Draft, reviewed by WPP Media"],["Builds on","DCODE 2.0, Chapter 1, Paid Media Mastery"]],
+c:["DCODE 2.0, Chapter 1","dentsu-e4m Digital Advertising Report 2026","Field note by a category manager"]},
+{chip:"Get picked by AI shoppers",col:"green",ok:true,pages:142,
+q:"How do we get our brand recommended by AI shopping assistants?",
+t:"Getting recommended by AI shopping assistants",
+s:["List the questions shoppers ask ChatGPT and Gemini about your category, and note which brands the answers name today.","Keep pack size, price and ingredients identical on your site, marketplaces and quick-commerce listings.","Earn mentions in the sources AI answers cite: reviews, comparison articles and expert pages.","Ask the same questions every month and track how often your brand is recommended."],
+th:"AI शॉपिंग असिस्टेंट की सिफ़ारिश में अपना ब्रांड कैसे लाएं",
+sh:["खरीदार आपकी कैटेगरी के बारे में ChatGPT और Gemini से जो सवाल पूछते हैं, उनकी सूची बनाएं और देखें कि आज जवाबों में किन ब्रांड्स का नाम आता है।","पैक साइज़, कीमत और सामग्री की जानकारी अपनी वेबसाइट, मार्केटप्लेस और क्विक-कॉमर्स लिस्टिंग पर एक जैसी रखें।","उन स्रोतों में जगह बनाएं जिन्हें AI अपने जवाबों में उद्धृत करता है: रिव्यू, तुलना वाले लेख और विशेषज्ञ पेज।","हर महीने वही सवाल दोबारा पूछें और देखें कि आपके ब्रांड की सिफ़ारिश कितनी बार होती है।"],
+m:[["Chapter","2, SEO & GEO Excellence"],["Edition","DCODE 2.0, with reviewed 3.0 notes"],["Reviewed by","MICA faculty"]],
+c:["DCODE 2.0, Chapter 2","NIQ, Agentic Commerce India 2026","Aggarwal et al., GEO, KDD 2024"]},
+{chip:"AI labels on ads",col:"plum",ok:false,pages:98,
+q:"When does an ad need an AI label in India?",
+t:"When an ad needs an AI label in India",
+s:["Label it when AI content could change a buying decision: a synthetic influencer, a cloned voice or face, or a demo of a product that does not exist yet.","Sponsored AI product suggestions must say Sponsored by, followed by the brand name.","No label is needed for colour correction, AI-written ad copy, subtitles or translations.","Even with a label, never use AI for fake testimonials or a person's likeness without consent."],
+th:"भारत में किसी विज्ञापन पर AI लेबल कब ज़रूरी है",
+sh:["जब AI से बनी सामग्री खरीदने का फ़ैसला बदल सकती हो, तब लेबल लगाएं: सिंथेटिक इन्फ़्लुएंसर, किसी की नकल की गई आवाज़ या चेहरा, या ऐसे प्रोडक्ट का डेमो जो अभी मौजूद नहीं है।","स्पॉन्सर्ड AI प्रोडक्ट सुझावों पर Sponsored by के साथ ब्रांड का नाम लिखा होना चाहिए।","कलर करेक्शन, AI से लिखी विज्ञापन कॉपी, सबटाइटल या अनुवाद के लिए लेबल की ज़रूरत नहीं है।","लेबल लगाने के बाद भी, नकली टेस्टिमोनियल या किसी की सहमति के बिना उसकी छवि के लिए AI का इस्तेमाल कभी न करें।"],
+m:[["Chapter","New in 3.0: Privacy and AI rules"],["Status","Draft, reviewed by MICA faculty"],["Applies from","Late December 2026"]],
+c:["ASCI guidelines on AI-generated ad content, Sep 2026","DCODE 2.0, Chapter 5, Data governance","Member template: AI label checklist"]},
+{chip:"Regional-language campaigns",col:"blue",ok:true,pages:121,
+q:"How do we run a campaign in regional languages?",
+t:"Running a campaign in regional languages",
+s:["Pick languages by where your sales are growing, not by population alone.","Have local writers write each version from scratch. Translation alone rarely lands.","Add transliterated search terms: many people think in Hindi but type in English letters.","Work with creators from the city, and test voice search in the local language."],
+th:"क्षेत्रीय भाषाओं में कैंपेन कैसे चलाएं",
+sh:["भाषाएं वहां के हिसाब से चुनें जहां आपकी बिक्री बढ़ रही है, सिर्फ़ आबादी के आधार पर नहीं।","हर भाषा का संस्करण स्थानीय लेखकों से शुरू से लिखवाएं। सिर्फ़ अनुवाद से बात कम ही बनती है।","लिप्यंतरित सर्च शब्द जोड़ें: कई लोग हिंदी में सोचते हैं पर अंग्रेज़ी अक्षरों में टाइप करते हैं।","उसी शहर के क्रिएटर्स के साथ काम करें और स्थानीय भाषा में वॉइस सर्च को परखें।"],
+m:[["Chapter","3, Social Media & Content Playbook"],["Edition","DCODE 2.0"],["Reviewed by","WPP Media content team"]],
+c:["DCODE 2.0, Chapter 3","IAMAI and Kantar, Internet in India 2025","Think with Google, local-language messaging"]}
+];
+const CH=[
+{n:"Commerce media and quick commerce",d:"Ad formats, ROAS checks and festive planning for Blinkit, Zepto and Instamart",st:"Expert review",col:"green",v:64,r:28},
+{n:"Privacy and AI rules",d:"DPDP consent and ASCI labels for AI-made ads, as checklists",st:"Drafting",col:"plum",v:41,r:12},
+{n:"AI shoppers and agents",d:"How brands get picked when AI assistants shop for people",st:"Drafting",col:"plum",v:37,r:9},
+{n:"Bharat and regional languages",d:"Written by members in Hindi, Tamil, Marathi, Bengali and more",st:"Open for notes",col:"blue",v:88,r:15},
+{n:"Measurement a CFO trusts",d:"Marketing mix models for planning, incrementality tests for spend",st:"Open for notes",col:"blue",v:23,r:4},
+{n:"New formats",d:"Connected TV, WhatsApp chats, micro-dramas and live events",st:"Open for notes",col:"blue",v:52,r:10}
+];
+const POSTS=[
+{k:"Case study",col:"green",who:"TM",name:"Team Marketeers, MICA",role:"Solved the Catch Sprinklers brief",title:"How a recipe-reel series lifted sprinkler trial in three cities",body:"Twelve short recipe reels, regional creators and a QR code on pack. Full plan, budget and results inside.",ok:"Accepted for DCODE 3.0",up:286},
+{k:"Field note",col:"blue",who:"RM",name:"Riya M.",role:"Brand manager, beverages",title:"We checked our festive ads against ASCI's new AI-label rules. Here is what changed",body:"Two ads needed a label, one needed a re-shoot, and the AI-written copy needed nothing.",tag:"Peer reviewed",up:203},
+{k:"Brief",col:"clay",who:"DS",name:"DS Group brand team",role:"Open brief, 9 days left",title:"Pulse: win the 10-minute shelf in Tier-2 cities",body:"A live problem with a real data pack. The top five teams get pre-placement interviews.",tag:"412 teams entered",up:512},
+{k:"Question",col:"ink",who:"VG",name:"Varun G.",role:"Founder, snack brand",title:"Our quick-commerce dashboard shows 6x ROAS, but margins have not moved. What are we missing?",body:"Spending about ₹1 lakh a month on sponsored listings. Orders look good, the P&L does not.",tag:"14 answers, 3 from verified marketers",up:341},
+{k:"Field note",col:"blue",who:"NP",name:"Neha P.",role:"Growth lead, personal care",title:"We paused ads in three dark-store clusters for two weeks. Most orders came anyway",body:"How we set up the holdout, what we measured, and how we cut spend without losing sales.",tag:"Peer reviewed",up:265},
+{k:"Field note",col:"blue",who:"SK",name:"Sneha K.",role:"Performance marketer, 6 years",title:"Cutting CAC 22% by pausing broad-match keywords at night",body:"What I tried, the data before and after, and when it does not work.",tag:"Peer reviewed",up:174},
+{k:"Session",col:"plum",who:"WP",name:"WPP Media",role:"Live session, 12 Dec",title:"Retail media on quick-commerce apps: what is working now",body:"45 minutes with questions. Notes feed the new Commerce Media chapter.",tag:"Online",up:98}
+];
+const LOOP=[
+{n:"Learn",p:"Start from the six DCODE 2.0 chapters, and ask questions answered only from reviewed pages, in English or Hindi.",d:["Ask DCODE with cited chapters","Reviewed additions between editions","A five-minute weekly brief"]},
+{n:"Discuss",p:"Join circles by topic and city. Practitioners post field notes: one tactic, one result.",d:["Topic and city circles","Field notes from real campaigns","Campus and city chapters"]},
+{n:"Prove",p:"DS Group brands post live briefs. Members solve them and publish their case studies.",d:["Open briefs with real data","Pre-placement interviews for top teams","Case studies on your profile"]},
+{n:"Verify",p:"Peers upvote first. Then MICA and WPP Media experts review the best work before it joins DCODE 3.0.",d:["Peer votes as a first filter","Two-key expert review","Authors named in the edition"]},
+{n:"Grow",p:"Your profile shows your proof of work, so recruiters, mentors and clients can find you.",d:["A public DCODE profile","Talent search for brands","Mentor calls and paid projects"]}
+];
+const PLANS=[
+["DCODE 2.0 guide and Ask DCODE",1,1,1],["Circles, sessions and open briefs",1,1,1],["Public DCODE profile",1,1,1],
+["Verified certifications",0,1,0],["Recordings, masterclasses and premium templates",0,1,0],["Priority mentor calls",0,1,0],
+["Sponsored briefs and talent search",0,0,1],["Quarterly insight reports",0,0,1]
+];
+const $=s=>document.querySelector(s);
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2400)};
+const col=k=>`--c:${C[k][0]};--t:${C[k][1]}`;
+
+/* Ask DCODE */
+let token=0,cur=0,hi=false;
+const answer=i=>{const a=QA[i],n=a.s.length,T=hi?a.th:a.t,S=hi?a.sh:a.s;
+const badge=a.ok?`<span class="badge ok stamp" style="--i:${n+6}">${I.check}Verified answer</span>`:`<span class="badge draft stamp" style="--i:${n+6}">${I.draft}Reviewed draft</span>`;
+return `<div class="a-main" lang="${hi?"hi":"en"}"><div class="a-head"><h3 class="ln" style="--i:0">${T}</h3>${badge}</div>
+<ol class="steps">${S.map((x,j)=>`<li class="ln" style="--i:${j+1}">${x}</li>`).join("")}</ol>
+<div class="a-foot ln" style="--i:${n+1}"><button class="lang" type="button" id="langbtn" lang="${hi?"en":"hi"}">${I.lang}${hi?"Read in English":"हिन्दी में पढ़ें"}</button><span>${a.ok?"Answered from verified DCODE pages":"Answered from a reviewed DCODE 3.0 draft"}</span></div></div>
+<div class="a-side"><dl>${a.m.map(([k,v],j)=>`<div class="ln" style="--i:${n+1+j}"><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+<div class="eyebrow ln" style="--i:${n+4}">Sources</div>
+<ul class="src">${a.c.map((x,j)=>`<li class="ln" style="--i:${n+5+j}">${I.doc}${x}</li>`).join("")}</ul></div>`};
+const ask=(i,instant)=>{const a=QA[i],my=++token;cur=i;$("#q").value=a.q;
+document.querySelectorAll(".sug").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+if(instant||reduced){$("#ans").innerHTML=answer(i);return}
+$("#ans").innerHTML=`<div class="scan">Checking ${a.pages} reviewed pages<div class="bar"><i></i></div></div>`;
+setTimeout(()=>{if(my===token)$("#ans").innerHTML=answer(i)},560)};
+$("#sugs").insertAdjacentHTML("beforeend",QA.map((a,i)=>`<button class="sug" type="button" data-i="${i}" aria-pressed="false" style="${col(a.col)}"><i aria-hidden="true"></i>${a.chip}</button>`).join(""));
+$("#sugs").addEventListener("click",e=>{const b=e.target.closest(".sug");if(b)ask(+b.dataset.i)});
+$("#ans").addEventListener("click",e=>{if(e.target.closest("#langbtn")){hi=!hi;$("#ans").innerHTML=answer(cur);$("#langbtn").focus()}});
+$("#askform").addEventListener("submit",e=>{e.preventDefault();const v=$("#q").value.toLowerCase();
+ask(/label|asci|deepfake|synthetic/.test(v)?2:/region|language|hindi|tamil|vernacular|bharat/.test(v)?3:/ai |chatgpt|gemini|assistant|geo|agent/.test(v+" ")?1:0)});
+ask(0,true);
+
+
+/* ad maths */
+const inr=v=>(v<0?"−":"")+"₹"+Math.round(Math.abs(v)).toLocaleString("en-IN");
+const calc=()=>{const g=id=>+document.getElementById(id).value;
+const spend=g("f-spend"),roas=g("f-roas"),disc=g("f-disc")/100,comm=g("f-comm")/100,cogs=g("f-cogs")/100;
+const mrp=spend*roas,dAmt=mrp*disc,sell=mrp-dAmt,cAmt=sell*comm,pAmt=mrp*cogs,left=sell-cAmt-pAmt-spend;
+$("#o-spend").textContent=inr(spend);$("#o-roas").textContent=roas.toFixed(1)+"x";$("#o-disc").textContent=Math.round(disc*100)+"%";$("#o-comm").textContent=Math.round(comm*100)+"%";$("#o-cogs").textContent=Math.round(cogs*100)+"%";
+$("#k-dash").textContent=roas.toFixed(1)+"x";$("#k-real").textContent=(sell/spend).toFixed(1)+"x";
+$("#k-left").textContent=inr(left);$("#k-label").textContent=left<0?"Loss after everything":"Left after everything";$("#k-mainbox").classList.toggle("neg",left<0);
+let rem=mrp;const rows=[["Sales at MRP","tot",0,1,mrp]];
+for(const [n,v] of [["Discounts",dAmt],["Commission",cAmt],["Product cost",pAmt],["Ad spend",spend]]){const take=Math.min(v,Math.max(rem,0));rem-=v;rows.push([n,"ded",Math.max(rem,0)/mrp,take/mrp,-v])}
+rows.push([left<0?"Loss":"Left for you","left"+(left<0?" neg":""),0,Math.abs(left)/mrp,left]);
+$("#wf").innerHTML=rows.map(([n,c,l,w,v])=>`<div class="r ${c}"><span>${n}</span><span class="tr"><i style="--l:${Math.min(l,1).toFixed(4)};--w:${Math.min(w,1).toFixed(4)}"></i></span><b>${inr(v)}</b></div>`).join("")};
+$("#calc").addEventListener("input",calc);calc();
+
+/* 3.0 tracker */
+const max=Math.max(...CH.map(c=>c.v));
+$("#track").innerHTML=CH.map((c,k)=>`<div class="row"><h4>${c.n}<small>${c.d}</small></h4>
+<div class="hbar" role="img" aria-label="${c.v} member notes, ${c.r} reviewed"><span class="g rev" style="--v:${(c.v/max).toFixed(3)};--r:${Math.round(c.r/c.v*100)}%;--k:${k}" title="${c.v} notes, ${c.r} reviewed"></span><span style="all:unset" data-count="${c.v}">${c.v}</span></div>
+<span class="status" style="${col(c.col)}"><i aria-hidden="true"></i>${c.st}</span>
+<button class="btn ghost contrib" data-toast="Contributions open at launch.">Add a note</button></div>`).join("")+
+`<div class="legend"><span><i aria-hidden="true"></i>Reviewed by experts</span><span><i class="l" aria-hidden="true"></i>Waiting for review</span><span style="margin-left:auto">Bar length shows member notes received</span></div>`;
+
+/* feed */
+const kinds=["All","Question","Case study","Field note","Brief","Session"];let curK="All";
+const render=anim=>{$("#posts").innerHTML=POSTS.filter(p=>curK==="All"||p.k===curK).map((p,i)=>{const ix=POSTS.indexOf(p);return `<article class="post${anim?" enter":""}" style="--i:${i};${col(p.col)}">
+<div class="who"><div class="av" aria-hidden="true">${p.who}</div><div><b>${p.name}</b><small>${p.role}</small></div><span class="kind"><i aria-hidden="true"></i>${p.k}</span></div>
+<h3>${p.title}</h3><p>${p.body}</p>
+<div class="acts"><button class="act" data-up="${ix}" aria-pressed="${!!p.voted}" aria-label="${p.voted?"Upvoted":"Upvote"}, ${p.up} votes"${p.voted?" disabled":""}>${I.up}<span class="n">${p.up}</span></button><button class="act" data-toast="Saved to your library.">${I.save}Save</button>${p.ok?`<span class="tag ok">${I.check}${p.ok}</span>`:`<span class="tag">${p.tag}</span>`}</div></article>`}).join("")};
+$("#filters").innerHTML=kinds.map(k=>`<button class="tab" role="tab" aria-selected="${k==="All"}" data-k="${k}">${k}</button>`).join("");
+$("#filters").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b||b.dataset.k===curK)return;curK=b.dataset.k;
+document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t===b));
+const f=$("#posts");if(reduced){render(false);return}f.classList.add("out");setTimeout(()=>{render(true);f.classList.remove("out")},100)});
+$("#posts").addEventListener("click",e=>{const b=e.target.closest("[data-up]");if(!b||b.disabled)return;const p=POSTS[+b.dataset.up];p.up++;p.voted=true;
+const s=b.querySelector(".n");s.textContent=p.up;s.classList.remove("tick");void s.offsetWidth;s.classList.add("tick");
+b.setAttribute("aria-pressed","true");b.setAttribute("aria-label","Upvoted, "+p.up+" votes");b.disabled=true});
+render(false);
+
+/* the loop */
+let step=0;
+const fill=i=>`<p>${LOOP[i].p}</p><ul>${LOOP[i].d.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+const panel=i=>{const el=$("#panel");el.innerHTML=fill(i);if(!reduced){el.classList.remove("swap");void el.offsetWidth;el.classList.add("swap")}};
+$("#nodes").innerHTML=LOOP.map((l,i)=>`<button class="node" role="tab" id="node${i}" aria-selected="${i===0}" aria-controls="panel" tabindex="${i===0?0:-1}" data-s="${i}"><span class="dot" aria-hidden="true"></span><b>${l.n}</b></button>`).join("");
+const go=(i,focus)=>{step=(i+LOOP.length)%LOOP.length;document.querySelectorAll(".node").forEach((n,j)=>{n.setAttribute("aria-selected",j===step);n.tabIndex=j===step?0:-1});
+$("#panel").setAttribute("aria-labelledby","node"+step);panel(step);if(focus)$("#node"+step).focus()};
+$("#nodes").addEventListener("click",e=>{const b=e.target.closest(".node");if(b&&+b.dataset.s!==step)go(+b.dataset.s)});
+$("#nodes").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowDown"){e.preventDefault();go(step+1,true)}if(e.key==="ArrowLeft"||e.key==="ArrowUp"){e.preventDefault();go(step-1,true)}});
+$("#panel").setAttribute("aria-labelledby","node0");$("#panel").innerHTML=fill(0);
+
+/* plans */
+const mark=v=>v?`<span class="yes" role="img" aria-label="Included">${I.check}</span>`:`<span class="no" role="img" aria-label="Not included">${I.dash}</span>`;
+$("#planrows").innerHTML=PLANS.map(r=>`<tr><th scope="row">${r[0]}</th><td>${mark(r[1])}</td><td class="pro">${mark(r[2])}</td><td>${mark(r[3])}</td></tr>`).join("");
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-toast]");if(b)toast(b.dataset.toast)});
+
+/* sections ease in once; numbers count up with their charts */
+const countUp=root=>{if(reduced)return;root.querySelectorAll("[data-count]").forEach(el=>{const to=+el.dataset.count,t0=performance.now(),d=700;
+const f=t=>{const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(f)};el.textContent="0";requestAnimationFrame(f)})};
+if(!reduced&&"IntersectionObserver" in window){document.documentElement.classList.add("js");
+const show=el=>{el.classList.add("in");io.unobserve(el);countUp(el)};
+const io=new IntersectionObserver(es=>{for(const en of es){if(en.isIntersecting||en.boundingClientRect.top<0)show(en.target)}},{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+let q=false;const sweep=()=>{q=false;for(const el of document.querySelectorAll(".reveal:not(.in)")){if(el.getBoundingClientRect().top<innerHeight*0.92)show(el)}};
+addEventListener("scroll",()=>{if(!q){q=true;requestAnimationFrame(sweep)}},{passive:true})}
+}
+</script>
+</body>
+</html>
